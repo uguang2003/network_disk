@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rjyb.network_disk.dao.FileTypeDao">
+
+    <resultMap type="com.rjyb.network_disk.entity.sql.FileType" id="FileTypeMap">
+        <result property="fileTypeId" column="fileClassificationId" jdbcType="INTEGER"/>
+        <result property="fileExtendName" column="fileExtendName" jdbcType="VARCHAR"/>
+        <result property="fileType" column="fileTypeId" jdbcType="INTEGER"/>
+    </resultMap>
+
+
+</mapper>
+

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rjyb.network_disk.dao.ChatUserDao">
+
+    <resultMap type="com.rjyb.network_disk.entity.sql.ChatUser" id="ChatUserMap">
+        <result property="chatRoomUserId" column="chat_room_user_id" jdbcType="INTEGER"/>
+        <result property="roomId" column="room_id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+    </resultMap>
+
+
+</mapper>
+

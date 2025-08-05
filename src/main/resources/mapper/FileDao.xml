@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rjyb.network_disk.dao.FileDao">
+
+    <resultMap type="com.rjyb.network_disk.entity.sql.FileBean" id="FileMap">
+        <result property="fileId" column="file_id" jdbcType="INTEGER"/>
+        <result property="identifier" column="identifier" jdbcType="VARCHAR"/>
+        <result property="fileSuffix" column="file_suffix" jdbcType="VARCHAR"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="fileSize" column="file_size" jdbcType="INTEGER"/>
+        <result property="fileUrl" column="file_url" jdbcType="VARCHAR"/>
+        <result property="filePath" column="file_path" jdbcType="VARCHAR"/>
+        <result property="isDir" column="is_dir" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="uploadTime" column="upload_time" jdbcType="VARCHAR"/>
+        <result property="isDelete" column="is_delete" jdbcType="INTEGER"/>
+        <result property="deleteTime" column="delete_time" jdbcType="VARCHAR"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectUserFileByLikeRightFilePath" resultType="com.rjyb.network_disk.entity.sql.FileBean">
+        select * from file
+        where (file_path = #{filePath} or file_path like concat(#{filePath},'/%')) and user_id = #{userId} and is_delete = 0
+    </select>
+
+
+</mapper>
+

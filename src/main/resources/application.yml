@@ -1,0 +1,35 @@
+spring:
+  name: network_disk
+  banner:
+    location:
+      classpath:skpl.txt
+  profiles:
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 100GB
+      max-request-size: 4GB
+
+mybatis-plus:
+  global-config:
+    banner: false
+  type-aliases-package: com.rjyb.network_disk.entity
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+mybatis-plus-join:
+  #是否打印 mybatis plus join banner 默认true
+  banner: false
+
+
+logging:
+  config: classpath:logback-spring.xml
+  # 日志文件路径, 部署及运行时可改写以
+  file-location: network_disk_log
+
+token:
+  key: ug666ug666ug666
+

@@ -1,0 +1,63 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/network_disk?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: root
+    password: 12345678910
+  data:
+    redis:
+      host: localhost
+      port: 6379
+#      password: 12345678910
+      database: 0
+      lettuce:
+        pool:
+          max-idle: 16
+          max-active: 32
+          min-idle: 8
+  #邮箱基本配置
+  mail:
+    #配置smtp服务主机地址
+    # qq邮箱为smtp.qq.com          端口号465或587
+    # sina    smtp.sina.cn
+    # aliyun  smtp.aliyun.com
+    # 163     smtp.163.com       端口号465或994
+    host: smtp.qq.com
+    #发送者邮箱
+    username: ug2003@qq.com
+    #授权码
+    password: nmlrtzznuuppchdf
+    #端口号465或587
+    port: 587
+    #默认的邮件编码为UTF-8
+    default-encoding: UTF-8
+    #其他参数
+    properties:
+      mail:
+        #配置SSL 加密工厂
+        smtp:
+          ssl:
+            #本地测试，先放开ssl
+            enable: ture
+            required: false
+          #开启debug模式，这样邮件发送过程的日志会在控制台打印出来，方便排查错误
+        debug: true
+
+# 因为在logback-spring.xml中配置了日志，所以下面注释掉
+#logging:
+#  level:
+#    root: info
+#    com.rjyb.network_disk: debug
+
+# 应用服务 WEB 访问端口
+server:
+  port: 8881
+
+file:
+  upload:
+    path: D:/UG/Desktop/skpl_file
+    avatar: D:/UG/Desktop/skpl_file/avatar
+
+onlyOffice:
+  host: http://10.11.152.116:9090
